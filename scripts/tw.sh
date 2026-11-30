@@ -1,7 +1,6 @@
 #!/bin/bash
 
 DIRS=(
-  "$HOME"
   "$HOME/dotfiles"
   "$HOME/kth"
   "$HOME/odin"

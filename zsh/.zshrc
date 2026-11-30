@@ -25,6 +25,7 @@ export PATH="/opt/homebrew/opt/llvm/bin:$PATH"
 export PATH="$HOME/.cargo/bin:$PATH"
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
+export PATH="/opt/homebrew/bin:$PATH"
 
 autoload -U colors && colors
 autoload -Uz compinit && compinit
@@ -94,3 +95,10 @@ function print_osc7() {
 autoload -Uz add-zsh-hook
 add-zsh-hook precmd print_osc7
 
+
+# Generated for envman. Do not edit.
+[ -s "$HOME/.config/envman/load.sh" ] && source "$HOME/.config/envman/load.sh"
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/oskar/.local/bin:$PATH"
