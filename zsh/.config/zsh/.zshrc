@@ -117,6 +117,9 @@ fi
 # bun completions
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
+# envman (only if installed)
+[ -s "$HOME/.config/envman/load.sh" ] && source "$HOME/.config/envman/load.sh"
+
 # Handles OSC 7 dir change requests
 function print_osc7() {
   printf '\033]7;file://%s\033\\' "$PWD"
