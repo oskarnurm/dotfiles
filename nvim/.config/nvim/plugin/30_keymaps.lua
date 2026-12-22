@@ -1,5 +1,3 @@
-vim.g.maplocalleader = ","
-
 vim.keymap.set({ "n", "v", "x" }, ";", ":")
 vim.keymap.set({ "n", "v", "x" }, ":", ";")
 

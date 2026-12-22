@@ -133,11 +133,7 @@ end)
 later(function()
   -- Conjure config must be set before the plugin loads.
   -- Disable the floating HUD; use the real log buffer instead (open with <localleader>lv / <localleader>ls).
-  vim.g["conjure#log#hud#enabled"] = false
-  -- Where the log split opens and how big it is.
-  vim.g["conjure#log#botright"] = true -- open log split at the far right / bottom
-  vim.g["conjure#log#jump_to_latest#enabled"] = true -- auto-scroll to newest eval result
-
+  -- vim.g["conjure#log#hud#enabled"] = false
   add({ "https://github.com/Olical/conjure" })
 end)
 

@@ -1,11 +1,8 @@
 #!/bin/bash
 
 DIRS=(
-  "$HOME"
   "$HOME/dotfiles"
-  "$HOME/kth"
-  "$HOME/odin"
-  "$HOME/dotfiles/nvim/.config/nvim"
+  "$HOME/projects"
 )
 
 selected=$(fd . "${DIRS[@]}" --type=dir --max-depth=2 |

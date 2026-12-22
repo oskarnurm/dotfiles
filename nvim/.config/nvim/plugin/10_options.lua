@@ -1,5 +1,6 @@
 -- stylua: ignore start
 vim.g.mapleader = " " -- Use `<Space>` as <Leader> key
+vim.g.maplocalleader = "," -- Use `,` as local <Leader> key 
 
 -- General
 vim.o.mouse      = "a"   -- Enable mouse
