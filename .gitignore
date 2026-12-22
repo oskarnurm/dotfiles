@@ -1,9 +1,22 @@
-# Sensitive stuff
-ssh/.ssh/authorized_keys
-ssh/.ssh/id_*
-ssh/.ssh/*.pub
-ssh/.ssh/known_hosts
-ssh/.ssh/known_hosts.old
+# SSH: only the shared config is tracked. Keys, known_hosts and
+# machine-local hosts (~/.ssh/config.d/) never belong here.
+ssh/.ssh/*
+!ssh/.ssh/config
+
+# Git: machine-local identity and generated signer list
+git/.config/git/config.local
+git/.config/git/allowed_signers
+
+# zsh: files zsh and Terminal.app write into $ZDOTDIR
+zsh/.config/zsh/.zcompdump*
+zsh/.config/zsh/.zsh_sessions/
+zsh/.config/zsh/.zsh_history
+
+# gh: hosts.yml holds the auth token
+gh/.config/gh/hosts.yml
+
+# Karabiner writes its own backups
+karabiner/.config/karabiner/automatic_backups/
 
 # Let TPM handle it
 tmux/.tmux/plugins/
@@ -14,6 +27,8 @@ fish/.config/fish/fish_variables
 
 hammerspoon/Spoons/
 .DS_Store
-*.bak/ 
+*.bak
+*.bak/
 *.log
-..vimrc.un~
+*.pem
+*.un~
