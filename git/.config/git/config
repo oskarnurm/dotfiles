@@ -1,13 +1,28 @@
 [init]
 	defaultBranch = main
-[user]
-	email = 19738295+oskarnurm@users.noreply.github.com.
-	name = oskarnurm
 [core]
 	editor = nvim
 [push]
-  autoSetupRemote = true
+	autoSetupRemote = true
 [pull]
 	rebase = true
 [merge]
-    tool = nvimdiff
+	tool = nvimdiff
+[credential]
+	helper = osxkeychain
+
+; Machine-local settings untracked
+[include]
+	path = config.local
+
+; These come after config.local so they override it
+[includeIf "hasconfig:remote.*.url:git@github.com:*/**"]
+	path = config-personal
+[includeIf "hasconfig:remote.*.url:https://github.com/**"]
+	path = config-personal
+[includeIf "hasconfig:remote.*.url:git@gh:*/**"]
+	path = config-personal
+[includeIf "hasconfig:remote.*.url:git@gits-15.sys.kth.se:*/**"]
+	path = config-personal
+[includeIf "hasconfig:remote.*.url:https://gits-15.sys.kth.se/**"]
+	path = config-personal

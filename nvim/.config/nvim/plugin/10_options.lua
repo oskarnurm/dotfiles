@@ -1,17 +1,16 @@
 -- stylua: ignore start
 vim.g.mapleader = " " -- Use `<Space>` as <Leader> key
+vim.g.maplocalleader = "," -- Use `,` as local <Leader> key 
 
 -- General
 vim.o.mouse      = "a"   -- Enable mouse
 vim.o.undofile   = true  -- Enable persistent undo
 vim.o.swapfile   = false -- Disable swapfile
 vim.o.timeoutlen = 500   -- Wait less time for a mapped sequence to complete
-vim.opt.confirm  = true  -- Raise a dialog asking if you wish to save the current file(s)
+vim.o.confirm    = true  -- Raise a dialog asking if you wish to save the current file(s)
 
-vim.opt.grepprg = "rg --vimgrep" -- Use rg for the :grep command
-vim.o.shada     = "'100,<50,s10,:1000,/100,@100,h" -- Limit ShaDa file (for startup)
-vim.opt.path:append({ "**" }) -- Add the current and all subdirectories to the search path
-vim.opt.wildignore:append({ "**/node_modules/**", "**/.git/**", "**/build/**" }) -- Ignore certain directories
+vim.o.grepprg    = "rg --vimgrep" -- Use rg for the :grep command
+vim.o.shada      = "'100,<50,s10,:1000,/100,@100,h" -- Limit ShaDa file (for startup)
 
 -- UI
 vim.o.wrap           = false      -- Don't visually wrap lines (toggle with \w)
@@ -36,13 +35,11 @@ vim.o.list           = true       -- Show helpful text indicators
 vim.o.listchars      = "tab:  ,trail:·,nbsp:␣" -- Strings to use in 'list' mode
 
 -- Editing
-vim.o.autoindent    = true    -- Use auto indent
 vim.o.expandtab     = true    -- Convert tabs to spaces
 vim.o.shiftwidth    = 2       -- Use this number of spaces for indentation
 vim.o.tabstop       = 2       -- Show tab as this number of spaces
 vim.o.formatoptions = "rqnl1j"-- Improve comment editing
 vim.o.ignorecase    = true    -- Ignore case during search
-vim.o.incsearch     = true    -- Show search matches while typing
 vim.o.infercase     = true    -- Infer case in built-in completion
 vim.o.smartcase     = true    -- Respect case if search pattern has upper case
 vim.o.smartindent   = true    -- Make indenting smart
@@ -51,10 +48,7 @@ vim.o.virtualedit   = "block" -- Allow going past end of line in blockwise mode
 vim.o.inccommand    = "split" -- Shows the effects of :substitute command
 
 -- Built-in completion
-vim.o.complete        = ".,w,b,kspell"                  -- Use less sources
-vim.o.completeopt     = "menuone,noselect,fuzzy,nosort" -- Use custom behavior
-vim.opt.wildmode      = "noselect:lastused,full"        -- Use custom behaviour for cmdline-completion
-vim.o.completetimeout = 100                             -- Limit sources delay
+vim.o.wildmode        = "noselect:lastused,full"        -- Use custom behaviour for cmdline-completion
 
 -- Diagnostics
 local diagnostic_opts = {
@@ -63,7 +57,11 @@ local diagnostic_opts = {
   virtual_lines = false,
   virtual_text = { current_line = true },
   update_in_insert = false,
-  jump = { float = true },
+  jump = {
+    on_jump = function(diagnostic, bufnr)
+      if diagnostic then vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false }) end
+    end,
+  },
 }
 
 Config.later(function() vim.o.clipboard = "unnamedplus" end)

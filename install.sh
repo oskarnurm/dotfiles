@@ -1,130 +1,119 @@
 #!/usr/bin/env bash
-
-print_header() {
-  echo ""
-  echo "=== $1 ==="
-  echo ""
-}
-
+# Bootstrap a fresh Mac: installs tools, sets up the personal SSH key and GitHub access,
+# and applies macOS settings. It does NOT stow anything; link the configs you want with
+# `stow <package>` afterwards (see README).
+# Skips steps already done.
 set -euo pipefail
+
+DOTFILES_DIR="$HOME/dotfiles"
+REPO_HTTPS="https://github.com/oskarnurm/dotfiles.git"
+REPO_SSH="git@github.com:oskarnurm/dotfiles.git"
+KEY_PATH="$HOME/.ssh/id_personal"
+
+print_header() { printf '\n=== %s ===\n\n' "$1"; }
+
 sudo -v
 
-print_header "Setting up Xcode"
+print_header "Xcode Command Line Tools"
 if ! xcode-select -p &>/dev/null; then
-  echo "Installing Xcode Command Line Tools"
   xcode-select --install || true
-else
-  echo "Xcode Command Line Tools already installed."
+  echo "Waiting for the Command Line Tools installer to finish..."
+  until xcode-select -p &>/dev/null; do sleep 5; done
 fi
+echo "Installed."
 
-print_header "Setting up Homebrew"
-if ! command -v brew &>/dev/null; then
-  echo "Installing Homebrew"
+print_header "Homebrew"
+if ! command -v brew &>/dev/null && [ ! -x /opt/homebrew/bin/brew ]; then
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-  eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
+eval "$(/opt/homebrew/bin/brew shellenv)"
+brew install git gh stow
+
+print_header "Dotfiles repo"
+if [ ! -d "$DOTFILES_DIR/.git" ]; then
+  # HTTPS works before any SSH key exists; switch to SSH for pushing later.
+  git clone "$REPO_HTTPS" "$DOTFILES_DIR"
+  git -C "$DOTFILES_DIR" remote set-url origin "$REPO_SSH"
 else
-  echo "Installing essential packages..."
-  brew update && brew install git gh zsh neovim stow
+  echo "Already cloned at $DOTFILES_DIR."
+fi
+EMAIL="$(git config -f "$DOTFILES_DIR/git/.config/git/config-personal" user.email)"
+
+print_header "Rust"
+if ! command -v cargo &>/dev/null && [ ! -x "$HOME/.cargo/bin/cargo" ]; then
+  # --no-modify-path: the tracked zsh config already adds ~/.cargo/bin.
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
+fi
+export PATH="$HOME/.cargo/bin:$PATH"
+echo "Installed."
+
+print_header "Brewfile packages"
+if ! brew bundle --file="$DOTFILES_DIR/Brewfile"; then
+  echo "WARNING: some Brewfile entries failed; re-run 'brew bundle' later." >&2
 fi
 
-print_header "Configuring Git + SSH"
-EMAIL="19738295+oskarnurm@users.noreply.github.com"
-NAME="oskarnurm"
-KEY_PATH="$HOME/.ssh/id_ed25519"
-TITLE="$(hostname)-$(date +%Y-%m-%d)"
+print_header "Directories for stow"
+# Real directories, so stow links individual files into them instead of
+# replacing the whole directory with a symlink into the repo
+mkdir -p "$HOME/.ssh/config.d" "$HOME/.config/git" "$HOME/.config/zsh"
+chmod 700 "$HOME/.ssh" "$HOME/.ssh/config.d"
+echo "Created ~/.ssh, ~/.ssh/config.d, ~/.config/git, ~/.config/zsh."
 
-mkdir -p "$HOME/.ssh"
-chmod 700 "$HOME/.ssh"
+print_header "zsh (ZDOTDIR)"
+ZDOTDIR_LINE='export ZDOTDIR="$HOME/.config/zsh"'
+if ! grep -qsF "$ZDOTDIR_LINE" "$HOME/.zshenv"; then
+  echo "$ZDOTDIR_LINE" >>"$HOME/.zshenv"
+  echo "Added ZDOTDIR to ~/.zshenv."
+else
+  echo "ZDOTDIR already set in ~/.zshenv."
+fi
 
+print_header "Personal SSH key"
 if [ ! -f "$KEY_PATH" ]; then
-  echo "Generating SSH key..."
-  ssh-keygen -t ed25519 -C "$EMAIL" -f "$KEY_PATH" -N ""
-  eval "$(ssh-agent -s)"
-  ssh-add --apple-use-keychain "$KEY_PATH"
-  echo "SSH key generated and added."
+  echo "Generating $KEY_PATH (choose a passphrase; it is stored in the Keychain)."
+  ssh-keygen -t ed25519 -C "$EMAIL" -f "$KEY_PATH"
 else
-  echo "SSH key already exists."
-  eval "$(ssh-agent -s)"
-  ssh-add --apple-use-keychain "$KEY_PATH" || true
+  echo "$KEY_PATH already exists."
 fi
+ssh-add --apple-use-keychain "$KEY_PATH"
 
-if gh auth status &>/dev/null; then
-  echo "GitHub CLI already authenticated."
+print_header "GitHub CLI"
+SCOPES="admin:public_key,admin:ssh_signing_key"
+if ! gh auth status -h github.com &>/dev/null; then
+  gh auth login -w -h github.com -p ssh --skip-ssh-key -s "$SCOPES"
+elif ! gh auth status -h github.com 2>&1 | grep -q "admin:ssh_signing_key"; then
+  gh auth refresh -h github.com -s "$SCOPES"
 else
-  echo "Please authenticate GitHub CLI (web login required)..."
-  # Use 'gh auth login' with the required scopes for key upload (and SSO if needed)
-  gh auth login -w -s admin:public_key -h github.com
+  echo "Already authenticated with the required scopes."
 fi
 
-if ! gh ssh-key list | grep -q "$TITLE"; then
-  echo "Uploading SSH key to GitHub as \"$TITLE\"..."
-  # This command requires the 'admin:public_key' scope granted in the step above
-  gh ssh-key add "$KEY_PATH.pub" --title "$TITLE"
-else
-  echo "SSH key already uploaded to GitHub."
-fi
-
-if ! git config --global user.name &>/dev/null; then
-  echo "Configuring Git..."
-  git config --global user.name "$NAME"
-  git config --global user.email "$EMAIL"
-  git config --global init.defaultBranch main
-  git config --global core.editor "nvim"
-else
-  echo "Git already configured."
-fi
-
-print_header "Managing Dotfiles"
-DOTFILES_DIR="$HOME/dotfiles"
-
-if [ ! -d "$DOTFILES_DIR" ]; then
-  echo "Cloning dotfiles repo..."
-  git clone git@github.com:oskarnurm/dotfiles.git "$DOTFILES_DIR"
-else
-  echo "Repo already installed"
-fi
-
-if [ -f "$DOTFILES_DIR/Brewfile" ]; then
-  echo "Installing Brewfile packages..."
-  brew bundle --file="$DOTFILES_DIR/Brewfile" || true
-fi
-
-print_header "Symlinking essentials"
-DOTFILES_PACKAGES=(
-  zsh
-  nvim
-  wezterm
-  starship
-  tmux
-  ssh
-  ripgrep
-  karabiner
-)
-cd "$DOTFILES_DIR" || exit 1
-
-for package in "${DOTFILES_PACKAGES[@]}"; do
-  echo -n "Symlinking $package... "
-  if stow "$package"; then
-    echo "Done."
+PUBKEY="$(cut -d' ' -f2 "$KEY_PATH.pub")"
+TITLE="$(scutil --get ComputerName 2>/dev/null || hostname -s)"
+KEYS="$(gh ssh-key list 2>/dev/null || true)"
+for type in authentication signing; do
+  if grep -F "$PUBKEY" <<<"$KEYS" | grep -q "$type"; then
+    echo "Key already on GitHub as $type key."
   else
-    echo "Failed (Conflict likely)."
+    gh ssh-key add "$KEY_PATH.pub" --type "$type" --title "$TITLE"
   fi
 done
-echo "All dotfiles symlinked via Stow."
 
-if ! command -v rustc &>/dev/null; then
-  echo "Rust not found. Installing..."
-  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
-  source "$HOME/.cargo/env"
-else
-  echo "Rust is already installed. Skipping."
-fi
+print_header "Git commit signing"
+# Lets git verify SSH signatures locally (git log --show-signature)
+printf '%s namespaces="git" %s\n' "$EMAIL" "$(cut -d' ' -f1,2 "$KEY_PATH.pub")" \
+  >"$HOME/.config/git/allowed_signers"
+echo "Wrote ~/.config/git/allowed_signers."
 
-print_header "Applying macOS Settings"
-SETTINGS_SCRIPT="$DOTFILES_DIR/settings.sh"
-if [ -f "$SETTINGS_SCRIPT" ]; then
-  chmod +x "$SETTINGS_SCRIPT"
-  "$SETTINGS_SCRIPT"
-fi
+print_header "macOS settings"
+"$DOTFILES_DIR/settings.sh"
 
-print_header "Setup complete"
+print_header "Done"
+cat <<EOF
+Next, link the configs you want:
+
+  cd ~/dotfiles
+  stow zsh git ssh nvim tmux starship ghostty aerospace karabiner neru
+  stow wezterm opencode gh vim bash   # optional
+
+Then open a new terminal.
+EOF

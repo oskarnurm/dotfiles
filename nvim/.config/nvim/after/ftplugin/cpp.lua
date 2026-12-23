@@ -1,1 +1,1 @@
-vim.opt_local.makeprg = "make -C build"
+vim.bo.makeprg = "make -C build"

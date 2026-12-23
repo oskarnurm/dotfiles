@@ -3,7 +3,7 @@ passthrough_unbounded_keys = true
 
 [hotkeys]
 "Option+Escape" = "recursive_grid --cursor-selection-mode hold --action left_click"
-"Option+Tab" = "scroll"
+# "Option+Tab" = "scroll"
 
 "Cmd+Shift+Space" = "__disabled__"
 "Cmd+Shift+G" = "__disabled__"
@@ -72,10 +72,11 @@ enabled = true
 "Shift+I" = "__disabled__"
 
 [recursive_grid]
-grid_cols = 5
+grid_cols = 4
 grid_rows = 4
 max_depth = 2
-keys = "qwertasdfgyuiophjkl;"
+# keys = "qwertasdfgyuiophjkl;"
+keys = "qwerasdfuiopjkl;"
 min_size_height = 1
 min_size_width = 1
 
