@@ -7,12 +7,10 @@ vim.o.mouse      = "a"   -- Enable mouse
 vim.o.undofile   = true  -- Enable persistent undo
 vim.o.swapfile   = false -- Disable swapfile
 vim.o.timeoutlen = 500   -- Wait less time for a mapped sequence to complete
-vim.opt.confirm  = true  -- Raise a dialog asking if you wish to save the current file(s)
+vim.o.confirm    = true  -- Raise a dialog asking if you wish to save the current file(s)
 
-vim.opt.grepprg = "rg --vimgrep" -- Use rg for the :grep command
-vim.o.shada     = "'100,<50,s10,:1000,/100,@100,h" -- Limit ShaDa file (for startup)
-vim.opt.path:append({ "**" }) -- Add the current and all subdirectories to the search path
-vim.opt.wildignore:append({ "**/node_modules/**", "**/.git/**", "**/build/**" }) -- Ignore certain directories
+vim.o.grepprg    = "rg --vimgrep" -- Use rg for the :grep command
+vim.o.shada      = "'100,<50,s10,:1000,/100,@100,h" -- Limit ShaDa file (for startup)
 
 -- UI
 vim.o.wrap           = false      -- Don't visually wrap lines (toggle with \w)
@@ -54,7 +52,7 @@ vim.o.inccommand    = "split" -- Shows the effects of :substitute command
 -- Built-in completion
 vim.o.complete        = ".,w,b,kspell"                  -- Use less sources
 vim.o.completeopt     = "menuone,noselect,fuzzy,nosort" -- Use custom behavior
-vim.opt.wildmode      = "noselect:lastused,full"        -- Use custom behaviour for cmdline-completion
+vim.o.wildmode        = "noselect:lastused,full"        -- Use custom behaviour for cmdline-completion
 vim.o.completetimeout = 100                             -- Limit sources delay
 
 -- Diagnostics
