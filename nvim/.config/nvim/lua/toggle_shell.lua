@@ -95,6 +95,9 @@ function M.toggle(cnt, here)
     vim.bo[b].scrollback = -1
 
     pcall(vim.api.nvim_buf_set_name, b, ":shell")
+    -- Renaming leaves the original term:// buffer behind as the alternate buffer; wipe it.
+    local stale = vim.fn.bufnr("#")
+    if stale > 0 and stale ~= b then vim.cmd("bwipeout! " .. stale) end
 
     vim.api.nvim_create_autocmd("VimLeavePre", {
       pattern = "*",
