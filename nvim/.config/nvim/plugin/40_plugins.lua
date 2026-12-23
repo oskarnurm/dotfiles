@@ -239,8 +239,6 @@ later(function()
       topdelete = { text = "‾" },
       changedelete = { text = "~" },
     },
-  })
-  require("gitsigns").setup({
     on_attach = function(bufnr)
       local gitsigns = require("gitsigns")
 
