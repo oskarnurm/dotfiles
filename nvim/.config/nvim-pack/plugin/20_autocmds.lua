@@ -1,5 +1,5 @@
 -- Highlight when yanking text
-Config.autocmd("TextYankPost", nil, function() vim.hl.on_yank() end, "Highlight on yank")
+Config.autocmd("TextYankPost", nil, function() vim.hl.hl_op() end, "Highlight on yank")
 
 -- Don't auto-wrap comments and don't insert comment leader after hitting 'o'.
 -- Do on `FileType` to always override these changes from filetype plugins.
