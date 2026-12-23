@@ -57,7 +57,11 @@ local diagnostic_opts = {
   virtual_lines = false,
   virtual_text = { current_line = true },
   update_in_insert = false,
-  jump = { float = true },
+  jump = {
+    on_jump = function(diagnostic, bufnr)
+      if diagnostic then vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false }) end
+    end,
+  },
 }
 
 Config.later(function() vim.o.clipboard = "unnamedplus" end)
