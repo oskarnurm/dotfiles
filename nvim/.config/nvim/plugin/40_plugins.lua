@@ -257,7 +257,7 @@ later(function()
         "v",
         "ghs",
         function() gitsigns.stage_hunk({ vim.fn.line("."), vim.fn.line("v") }) end,
-        { desc = "Hunk Stage" }
+        { desc = "Hunk Stage/Unstage" }
       )
       map(
         "v",
@@ -266,9 +266,8 @@ later(function()
         { desc = "Hunk Reset" }
       )
       -- Normal mode
-      map("n", "ghs", gitsigns.stage_hunk, { desc = "Hunk Stage" })
-      map("n", "ghr", gitsigns.reset_hunk, { desc = "Hunk Rest" })
-      map("n", "ghu", gitsigns.stage_hunk, { desc = "Hunk Undo Stage" })
+      map("n", "ghs", gitsigns.stage_hunk, { desc = "Hunk Stage/Unstage" })
+      map("n", "ghr", gitsigns.reset_hunk, { desc = "Hunk Reset" })
       map("n", "ghS", gitsigns.stage_buffer, { desc = "Hunk Stage Buffer" })
       map("n", "ghR", gitsigns.reset_buffer, { desc = "Hunk Reset Buffer" })
       map("n", "ghp", gitsigns.preview_hunk, { desc = "Hunk Preview Line" })
