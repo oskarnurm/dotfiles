@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Bootstrap a fresh Mac. Safe to re-run: every step skips work already done.
-# Installs tools, sets up the personal SSH key and GitHub access, and applies
-# macOS settings. It does NOT stow anything; link the configs you want with
+# Bootstrap a fresh Mac: installs tools, sets up the personal SSH key and GitHub access,
+# and applies macOS settings. It does NOT stow anything; link the configs you want with
 # `stow <package>` afterwards (see README).
+# Skips steps already done.
 set -euo pipefail
 
 DOTFILES_DIR="$HOME/dotfiles"
@@ -54,7 +54,7 @@ fi
 
 print_header "Directories for stow"
 # Real directories, so stow links individual files into them instead of
-# replacing the whole directory with a symlink into the repo.
+# replacing the whole directory with a symlink into the repo
 mkdir -p "$HOME/.ssh/config.d" "$HOME/.config/git" "$HOME/.config/zsh"
 chmod 700 "$HOME/.ssh" "$HOME/.ssh/config.d"
 echo "Created ~/.ssh, ~/.ssh/config.d, ~/.config/git, ~/.config/zsh."
@@ -99,7 +99,7 @@ for type in authentication signing; do
 done
 
 print_header "Git commit signing"
-# Lets git verify SSH signatures locally (git log --show-signature).
+# Lets git verify SSH signatures locally (git log --show-signature)
 printf '%s namespaces="git" %s\n' "$EMAIL" "$(cut -d' ' -f1,2 "$KEY_PATH.pub")" \
   >"$HOME/.config/git/allowed_signers"
 echo "Wrote ~/.config/git/allowed_signers."

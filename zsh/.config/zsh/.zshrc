@@ -1,7 +1,3 @@
-# Tracked zsh config, read from $ZDOTDIR (set in ~/.zshenv).
-# ~/.zshrc is an untracked decoy that installers append to. It is NOT
-# sourced; review it now and then and move wanted lines here.
-
 # History
 HISTSIZE=5000
 HISTFILE=~/.zsh_history
@@ -21,8 +17,9 @@ export EDITOR='nvim'
 export RIPGREP_CONFIG_PATH="$HOME/dotfiles/.ripgreprc"
 export XDG_CONFIG_HOME="$HOME/.config"
 
-# PATH. Later entries end up first. Optional toolchains are added only if
-# installed on this machine.
+# PATH
+# Later entries end up first
+# Optional toolchains are added only if installed on this machine
 path_prepend() { [[ -d "$1" ]] && export PATH="$1:$PATH"; }
 
 if [[ -d /opt/homebrew/opt/openjdk@21 ]]; then

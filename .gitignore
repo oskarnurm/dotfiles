@@ -1,27 +1,24 @@
-# SSH: only the shared config is tracked. Keys, known_hosts and
-# machine-local hosts (~/.ssh/config.d/) never belong here.
+# don't track machine-local hosts, identity and generated signer list
 ssh/.ssh/*
 !ssh/.ssh/config
 
-# Git: machine-local identity and generated signer list
 git/.config/git/config.local
 git/.config/git/allowed_signers
 
-# zsh: files zsh and Terminal.app write into $ZDOTDIR
 zsh/.config/zsh/.zcompdump*
 zsh/.config/zsh/.zsh_sessions/
 zsh/.config/zsh/.zsh_history
 
-# gh: hosts.yml holds the auth token
+# hosts.yml holds the auth token
 gh/.config/gh/hosts.yml
 
-# Karabiner writes its own backups
+# karabiner writes its own backups
 karabiner/.config/karabiner/automatic_backups/
 
-# Let TPM handle it
+# let TPM handle it
 tmux/.tmux/plugins/
 
-# Let Fisher handle it
+# let Fisher handle it
 fish/.config/fish/fish_plugins
 fish/.config/fish/fish_variables
 

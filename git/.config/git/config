@@ -11,13 +11,11 @@
 [credential]
 	helper = osxkeychain
 
-; Machine-local settings (untracked), e.g. a work identity and signing key.
-; Silently skipped when the file does not exist.
+; Machine-local settings untracked
 [include]
 	path = config.local
 
-; Personal identity + SSH signing for GitHub and KTH remotes.
-; These come after config.local so they override it (last value wins).
+; These come after config.local so they override it
 [includeIf "hasconfig:remote.*.url:git@github.com:*/**"]
 	path = config-personal
 [includeIf "hasconfig:remote.*.url:https://github.com/**"]
