@@ -13,7 +13,6 @@ vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]])
 
 vim.keymap.set("x", "<leader>p", [["_dP]])
 vim.keymap.set({ "n", "v" }, "<leader>d", [["_d]], { desc = "Delete without yanking" })
-vim.keymap.set("n", "<leader>a", "ggVG", { desc = "Highlight All" })
 
 vim.keymap.set("n", "<C-n>", "<cmd>cnext<CR>zz")
 vim.keymap.set("n", "<C-p>", "<cmd>cprev<CR>zz")
@@ -34,23 +33,6 @@ vim.keymap.set("n", "<leader>l", function()
   local is_loc = vim.fn.getloclist(0, { winid = 0 }).winid ~= 0
   vim.cmd(is_loc and "lclose" or "lopen")
 end, { desc = "Location List Toggle" })
-
--- Treesitter-incremental-selection
-vim.keymap.set({ "n", "x", "o" }, "<A-n>", function()
-  if vim.treesitter.get_parser(nil, nil, { error = false }) then
-    require("vim.treesitter._select").select_parent(vim.v.count1)
-  else
-    vim.lsp.buf.selection_range(vim.v.count1)
-  end
-end, { desc = "Treesitter Select Next Node" })
-
-vim.keymap.set({ "n", "x", "o" }, "<A-p>", function()
-  if vim.treesitter.get_parser(nil, nil, { error = false }) then
-    require("vim.treesitter._select").select_child(vim.v.count1)
-  else
-    vim.lsp.buf.selection_range(-vim.v.count1)
-  end
-end, { desc = "Treesitter Select Previous Node " })
 
 -- Toggle terminal by <C-s>
 -- by Justin M. Keyes
