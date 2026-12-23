@@ -44,7 +44,6 @@ stow zsh git ssh nvim tmux starship ghostty aerospace karabiner neru
 | `karabiner` | `~/.config/karabiner`                          |
 | `neru`      | `~/.config/neru`                               |
 | `wezterm`   | `~/.config/wezterm`                            |
-| `lazygit`   | `~/.config/lazygit/config.yml`                 |
 | `opencode`  | `~/.config/opencode`                           |
 | `gh`        | `~/.config/gh/config.yml` (never `hosts.yml`)  |
 | `vim`       | `~/.vimrc`                                     |

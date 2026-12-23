@@ -113,7 +113,7 @@ Next, link the configs you want:
 
   cd ~/dotfiles
   stow zsh git ssh nvim tmux starship ghostty aerospace karabiner neru
-  stow wezterm lazygit opencode gh vim bash   # optional
+  stow wezterm opencode gh vim bash   # optional
 
 Then open a new terminal.
 EOF
