@@ -77,7 +77,6 @@ now_if_args(function()
     "cpp",
     "diff",
     "html",
-    "query",
     "javascript",
     "typescript",
     "tsx",
@@ -87,12 +86,16 @@ now_if_args(function()
     "java",
     "rust",
     "comment",
-    "markdown",
-    "markdown_inline",
     "gitcommit",
     "embedded_template",
     "prisma",
     "clojure",
+    "css",
+    "scss",
+    "yaml",
+    "toml",
+    "sql",
+    "vim",
   }
   local not_installed = function(lang) return #vim.api.nvim_get_runtime_file("parser/" .. lang .. ".*", false) == 0 end
   local to_install = vim.tbl_filter(not_installed, languages)
