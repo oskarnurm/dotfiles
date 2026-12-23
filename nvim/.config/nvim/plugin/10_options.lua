@@ -35,13 +35,11 @@ vim.o.list           = true       -- Show helpful text indicators
 vim.o.listchars      = "tab:  ,trail:·,nbsp:␣" -- Strings to use in 'list' mode
 
 -- Editing
-vim.o.autoindent    = true    -- Use auto indent
 vim.o.expandtab     = true    -- Convert tabs to spaces
 vim.o.shiftwidth    = 2       -- Use this number of spaces for indentation
 vim.o.tabstop       = 2       -- Show tab as this number of spaces
 vim.o.formatoptions = "rqnl1j"-- Improve comment editing
 vim.o.ignorecase    = true    -- Ignore case during search
-vim.o.incsearch     = true    -- Show search matches while typing
 vim.o.infercase     = true    -- Infer case in built-in completion
 vim.o.smartcase     = true    -- Respect case if search pattern has upper case
 vim.o.smartindent   = true    -- Make indenting smart
@@ -50,10 +48,7 @@ vim.o.virtualedit   = "block" -- Allow going past end of line in blockwise mode
 vim.o.inccommand    = "split" -- Shows the effects of :substitute command
 
 -- Built-in completion
-vim.o.complete        = ".,w,b,kspell"                  -- Use less sources
-vim.o.completeopt     = "menuone,noselect,fuzzy,nosort" -- Use custom behavior
 vim.o.wildmode        = "noselect:lastused,full"        -- Use custom behaviour for cmdline-completion
-vim.o.completetimeout = 100                             -- Limit sources delay
 
 -- Diagnostics
 local diagnostic_opts = {
