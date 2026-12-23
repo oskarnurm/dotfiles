@@ -117,8 +117,8 @@ now_if_args(function()
       lookahead = true,
       selection_modes = {
         ["@parameter.outer"] = "v",
-        ["@function.outer"] = "v",
-        ["@class.outer"] = "<c-v>",
+        ["@function.outer"] = "V",
+        ["@class.outer"] = "V",
       },
       include_surrounding_whitespace = false,
     },
