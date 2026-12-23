@@ -1,15 +1,5 @@
----@brief
----
---- https://github.com/olrtg/emmet-language-server
----
---- Package can be installed via `npm`:
---- ```sh
---- npm install -g @olrtg/emmet-language-server
---- ```
-
----@type vim.lsp.Config
+-- Replaces upstream's list, so it must stay complete.
 return {
-  cmd = { "emmet-language-server", "--stdio" },
   filetypes = {
     "astro",
     "css",
@@ -26,5 +16,4 @@ return {
     "vue",
     "ejs",
   },
-  root_markers = { ".git" },
 }
