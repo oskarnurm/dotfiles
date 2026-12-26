@@ -49,8 +49,6 @@ bindkey -e  # Emacs keybinds
 bindkey -s '^F' 'tw.sh\n'
 
 alias v="nvim"
-alias vi='NVIM_APPNAME=nvim-pack nvim'
-alias vl='NVIM_APPNAME=nvim-lazy nvim'
 alias lg="lazygit"
 alias la='eza -lha --icons=auto --sort=name --group-directories-first' 
 alias ls='eza -1 --icons=auto'
