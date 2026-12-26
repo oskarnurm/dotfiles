@@ -58,8 +58,12 @@ local diagnostic_opts = {
   virtual_text = { current_line = true },
   update_in_insert = false,
   jump = {
-    on_jump = function(diagnostic, bufnr)
-      if diagnostic then vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false }) end
+    on_jump = function(_, bufnr)
+      vim.diagnostic.open_float {
+        bufnr = bufnr,
+        scope = "cursor",
+        focus = false
+      }
     end,
   },
 }

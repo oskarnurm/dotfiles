@@ -1,9 +1,12 @@
 {
   "plugins": {
     "blink.cmp": {
-      "rev": "78336bc89ee5365633bcf754d93df01678b5c08f",
-      "src": "https://github.com/saghen/blink.cmp.git",
-      "version": ">=0.0.0"
+      "rev": "450825b13c2a0053ce045c7401593e55343aa8db",
+      "src": "https://github.com/saghen/blink.cmp"
+    },
+    "blink.lib": {
+      "rev": "e53ebc7dbb1794c97788c85c7c6100c0403ff586",
+      "src": "https://github.com/saghen/blink.lib"
     },
     "conform.nvim": {
       "rev": "d016443b1275c990cb7b278777e1129ee403191f",
@@ -22,11 +25,11 @@
       "src": "https://github.com/lewis6991/gitsigns.nvim.git"
     },
     "iron.nvim": {
-      "rev": "412bda80063d88f92041322655c35e5c34f341a0",
+      "rev": "a513340f0934c870a33ab6097035c70d0f86484b",
       "src": "https://github.com/Vigemus/iron.nvim.git"
     },
     "koda.nvim": {
-      "rev": "f37326ce84a380018b9330f9ca599d6821698e0a",
+      "rev": "0a60a624357889a0c8cb1f77e8416488e0c7fea7",
       "src": "https://github.com/oskarnurm/koda.nvim"
     },
     "marks.nvim": {
@@ -38,15 +41,15 @@
       "src": "https://github.com/mason-org/mason.nvim"
     },
     "mini.nvim": {
-      "rev": "0ba9b9911720938f22d7c0bbdd6fd116888f6ddd",
+      "rev": "405e0ae1be9bde09a0678be6957ac5abaa37fdde",
       "src": "https://github.com/nvim-mini/mini.nvim"
     },
     "nvim-lspconfig": {
-      "rev": "69e09c3172550c5c345ebdde6e57e9967733c0d9",
+      "rev": "7a253809d86cb404ca0d9047882fef8f5254350e",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-treesitter": {
-      "rev": "bd2f04e914c14758628908b07439165861055615",
+      "rev": "e5761b293d91875585ff3d96b60fb9d7d778d30a",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "nvim-treesitter-textobjects": {
