@@ -26,13 +26,13 @@ Config.autocmd("BufReadPost", nil, function(ev)
 end, "Go to last loc in buffer")
 
 -- :find uses fd (respects .gitignore) with fuzzy matching
-local files_cache
+local file_cache
 vim.o.findfunc = function(arg, _)
-  -- files_cache = files_cache or vim.fn.systemlist("fd --type f --follow --hidden --exclude .git")
-  files_cache = files_cache or vim.fn.systemlist("rg --files --hidden --glob=!.git")
-  return arg == "" and files_cache or vim.fn.matchfuzzy(files_cache, arg)
+  -- file_cache = file_cache or vim.fn.systemlist("fd --type f --follow --hidden --exclude .git")
+  file_cache = file_cache or vim.fn.systemlist("rg --files --hidden --glob=!.git")
+  return arg == "" and file_cache or vim.fn.matchfuzzy(file_cache, arg)
 end
-Config.autocmd("CmdlineLeave", ":", function() files_cache = nil end, "Reset :find file cache")
+Config.autocmd("CmdlineLeave", ":", function() file_cache = nil end, "Reset :find file cache")
 
 -- Auto-select first match for :e and :b
 -- Config.autocmd("CmdlineLeavePre", ":", function()
