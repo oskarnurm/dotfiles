@@ -22,6 +22,45 @@ require("koda").setup({
 vim.cmd("colorscheme koda")
 vim.keymap.set("n", "<leader>k", "<cmd>KodaFetch<CR>")
 
+now(function()
+  local function diff()
+    if MiniStatusline.is_truncated(75) then return "" end
+    local s = vim.b.gitsigns_status_dict
+    if not s then return "" end
+    local parts = {}
+    if (s.added or 0) > 0 then table.insert(parts, "%#GitSignsAdd#+" .. s.added) end
+    if (s.changed or 0) > 0 then table.insert(parts, "%#GitSignsChange#~" .. s.changed) end
+    if (s.removed or 0) > 0 then table.insert(parts, "%#GitSignsDelete#-" .. s.removed) end
+    if #parts == 0 then return "" end
+    return table.concat(parts, " ") .. "%#MiniStatuslineDevinfo#"
+  end
+
+  require("mini.statusline").setup({
+    content = {
+      active = function()
+        local mode, mode_hl = MiniStatusline.section_mode({ trunc_width = 120 })
+        local git = MiniStatusline.section_git({ trunc_width = 40 })
+        local diagnostics = MiniStatusline.section_diagnostics({ trunc_width = 75 })
+        local lsp = MiniStatusline.section_lsp({ trunc_width = 75 })
+        local filename = MiniStatusline.section_filename({ trunc_width = 140 })
+        local fileinfo = MiniStatusline.section_fileinfo({ trunc_width = 120 })
+        local location = MiniStatusline.section_location({ trunc_width = 75 })
+        local search = MiniStatusline.section_searchcount({ trunc_width = 75 })
+
+        return MiniStatusline.combine_groups({
+          { hl = mode_hl, strings = { mode } },
+          { hl = "MiniStatuslineDevinfo", strings = { git, diff(), diagnostics, lsp } },
+          "%<",
+          { hl = "MiniStatuslineFilename", strings = { filename } },
+          "%=",
+          { hl = "MiniStatuslineFileinfo", strings = { fileinfo } },
+          { hl = mode_hl, strings = { search, location } },
+        })
+      end,
+    },
+  })
+end)
+
 now_if_args(function()
   add({ "https://github.com/stevearc/oil.nvim" })
   require("oil").setup({
