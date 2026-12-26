@@ -5,8 +5,11 @@ DIRS=(
   "$HOME/projects"
 )
 
-selected=$(fd . "${DIRS[@]}" --follow --hidden --max-depth=4 --exclude .git |
-  sed "s|^$HOME/||" | fzf --margin 30%)
+# print search roots to make them selectable
+selected=$({
+  printf '%s\n' "${DIRS[@]}"
+  fd . "${DIRS[@]}" --follow --hidden --max-depth=4 --exclude .git
+} | sed "s|^$HOME/||" | fzf --margin 30%)
 
 [[ ! $selected ]] && exit 0
 
