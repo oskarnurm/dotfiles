@@ -32,8 +32,14 @@ now_if_args(function()
 end)
 
 now_if_args(function()
-  add({ { src = "https://github.com/saghen/blink.cmp.git", version = vim.version.range("*") } })
-  require("blink.cmp").setup()
+  add({
+    "https://github.com/saghen/blink.lib",
+    "https://github.com/saghen/blink.cmp",
+  })
+  local cmp = require("blink.cmp")
+  cmp.build()
+  -- cmp.build():pwait()
+  cmp.setup()
 end)
 
 now_if_args(function()
