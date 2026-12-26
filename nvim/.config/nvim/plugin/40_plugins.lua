@@ -6,18 +6,18 @@ now(function()
   later(MiniIcons.tweak_lsp_kind) -- Add LSP kind icons. Useful for 'mini.completion'.
 end)
 
-now(function() add({ "https://github.com/oskarnurm/koda.nvim" }) end)
+-- now(function() add({ "https://github.com/oskarnurm/koda.nvim" }) end)
 -- Benchmark with `=MiniMisc.stat_summary(MiniMisc.bench_time(vim.cmd, 1000, 'colorscheme koda'))`
--- vim.opt.runtimepath:prepend("~/odin/koda.nvim")
--- require("koda").setup({
---   theme = { dark = "moss", light = "glade" },
---
---   -- on_highlights = function(hl, _)
---   --   if vim.o.background == "light" then
---   --     if hl.Function then hl.Function.bold = true end
---   --   end
---   -- end,
--- })
+vim.opt.runtimepath:prepend("~/projects/koda.nvim")
+require("koda").setup({
+  -- theme = { dark = "moss", light = "glade" },
+
+  -- on_highlights = function(hl, _)
+  --   if vim.o.background == "light" then
+  --     if hl.Function then hl.Function.bold = true end
+  --   end
+  -- end,
+})
 
 vim.cmd("colorscheme koda")
 vim.keymap.set("n", "<leader>k", "<cmd>KodaFetch<CR>")
